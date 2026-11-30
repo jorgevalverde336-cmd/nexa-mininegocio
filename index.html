@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+
+<html lang="es-CR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="theme-color" content="#101c29">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<title>NEXA MiniNegocio</title>
+
+<style>
+
+:root {
+
+  color-scheme: dark;
+
+  --bg: #101c29;
+
+  --card: #1b2c3c;
+
+  --accent: #8be6b6;
+
+  --muted: #a0b2c3;
+
+}
+
+* {
+
+  box-sizing: border-box;
+
+  -webkit-tap-highlight-color: transparent;
+
+}
+
+body {
+
+  margin: 0;
+
+  background: var(--bg);
+
+  color: #fff;
+
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+
+}
+
+main {
+
+  max-width: 520px;
+
+  margin: auto;
+
+  padding: 28px 20px 110px;
+
+  padding-top: calc(28px + env(safe-area-inset-top));
+
+}
+
+.brand {
+
+  font-size: 13px;
+
+  letter-spacing: 3px;
+
+  color: var(--accent);
+
+  font-weight: 800;
+
+}
+
+h1 {
+
+  font-size: 32px;
+
+  letter-spacing: -1px;
+
+  margin: 16px 0 8px;
+
+}
+
+h2 {
+
+  font-size: 20px;
+
+}
+
+p {
+
+  color: var(--muted);
+
+  line-height: 1.6;
+
+}
+
+.card {
+
+  background: var(--card);
+
+  padding: 20px;
+
+  border-radius: 22px;
+
+  margin: 16px 0;
+
+  border: 1px solid #ffffff0d;
+
+}
+
+.hero {
+
+  background: linear-gradient(135deg,#1d443e,#1b2c3c);
+
+}
+
+label {
+
+  display: block;
+
+  margin: 18px 0 8px;
+
+  font-size: 14px;
+
+  color: var(--muted);
+
+}
+
+input, select, button {
+
+  font: inherit;
+
+  min-height: 50px;
+
+  border-radius: 13px;
+
+  width: 100%;
+
+}
+
+input, select {
+
+  font-size: 16px;
+
+  background: #101c29;
+
+  color: white;
+
+  border: 1px solid #344858;
+
+  padding: 12px;
+
+}
+
+button {
+
+  border: 0;
+
+  background: var(--accent);
+
+  color: #10291f;
+
+  font-weight: 750;
+
+  padding: 14px;
+
+  cursor: pointer;
+
+  touch-action: manipulation;
+
+}
+
+button:active {
+
+  opacity: .8;
+
+}
+
+.primary {
+
+  margin-top: 24px;
+
+}
+
+.secondary {
+
+  background: #304354;
+
+  color: white;
+
+  margin-top: 10px;
+
+}
+
+.amount {
+
+  font-size: 38px;
+
+  font-weight: 800;
+
+  color: var(--accent);
+
+  margin: 12px 0;
+
+}
+
+.grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+}
+
+.grid .card {
+
+  margin: 0;
+
+  padding: 16px;
+
+}
+
+.small {
+
+  font-size: 13px;
+
+  color: var(--muted);
+
+}
+
+nav {
+
+  position: fixed;
+
+  bottom: 0;
+
+  left: 0;
+
+  right: 0;
+
+  display: flex;
+
+  background: #152432;
+
+  border-top: 1px solid #344858;
+
+  padding: 8px 12px;
+
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+
+}
+
+nav button {
+
+  background: transparent;
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+}
+
+nav button.active {
+
+  color: var(--accent);
+
+}
+
+nav span {
+
+  display: block;
+
+  font-size: 22px;
+
+  margin-bottom: 4px;
+
+}
+
+[hidden] {
+
+  display: none !important;
+
+}
+
+#notice {
+
+  color: var(--accent);
+
+  font-size: 14px;
+
+}
+
+footer {
+
+  text-align: center;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  margin-top: 30px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+  <div class="brand">NEXA MININEGOCIO</div>
+
+  <section id="welcome">
+
+    <h1>Tu negocio.<br>Tu futuro.</h1>
+
+    <p>Grandes herramientas para pequeños emprendimientos de Costa Rica.</p>
+
+    <div class="card">
+
+      <h2>Creá tu negocio 🇨🇷</h2>
+
+      <form id="setupForm">
+
+        <label for="businessName">Nombre del negocio</label>
+
+        <input id="businessName"
+
+          maxlength="80"
+
+          placeholder="Ej. Delicias de mi casa"
+
+          required>
+
+        <label for="businessType">Tipo de emprendimiento</label>
+
+        <select id="businessType">
+
+          <option>Comida casera</option>
+
+          <option>Repostería</option>
+
+          <option>Perfumes y colonias</option>
+
+          <option>Ropa y accesorios</option>
+
+          <option>Belleza y cuidado</option>
+
+          <option>Servicios</option>
+
+          <option>Ventas generales</option>
+
+          <option>Otro</option>
+
+        </select>
+
+        <label for="owner">Tu nombre (opcional)</label>
+
+        <input id="owner" maxlength="80"
+
+          placeholder="Nombre del propietario">
+
+        <button class="primary" type="submit">
+
+          Empezar mi negocio →
+
+        </button>
+
+      </form>
+
+    </div>
+
+    <p class="small">
+
+      Sin registros externos. Tu información
+
+      se guarda en este dispositivo.
+
+    </p>
+
+  </section>
+
+  <section id="dashboard" hidden>
+
+    <p id="today" class="small"></p>
+
+    <h1 id="displayName"></h1>
+
+    <p id="greeting"></p>
+
+    <div class="card hero">
+
+      <div class="small">Ventas de hoy</div>
+
+      <div class="amount">₡0</div>
+
+      <div class="small">Panel inicial · Sin ventas registradas</div>
+
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <div class="small">Gastos</div>
+
+        <h2>₡0</h2>
+
+      </div>
+
+      <div class="card">
+
+        <div class="small">Ganancias</div>
+
+        <h2>₡0</h2>
+
+      </div>
+
+      <div class="card">
+
+        <div class="small">Productos</div>
+
+        <h2>0</h2>
+
+      </div>
+
+      <div class="card">
+
+        <div class="small">Pedidos</div>
+
+        <h2>0</h2>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Tu próximo gran paso</h2>
+
+      <p>Tu negocio ya está configurado.
+
+      Los módulos de ventas e inventario
+
+      se incorporarán en las siguientes fases.</p>
+
+    </div>
+
+  </section>
+
+  <section id="settings" hidden>
+
+    <h1>Mi negocio</h1>
+
+    <div class="card">
+
+      <form id="settingsForm">
+
+        <label for="editName">Nombre del negocio</label>
+
+        <input id="editName" maxlength="80" required>
+
+        <label for="editOwner">Propietario</label>
+
+        <input id="editOwner" maxlength="80">
+
+        <label for="sinpe">Número SINPE Móvil</label>
+
+        <input id="sinpe"
+
+          type="tel"
+
+          inputmode="numeric"
+
+          maxlength="8"
+
+          pattern="[0-9]{8}"
+
+          placeholder="8 dígitos">
+
+        <label>Moneda</label>
+
+        <input value="Colón costarricense (CRC)" readonly>
+
+        <button type="submit" class="primary">
+
+          Guardar cambios
+
+        </button>
+
+      </form>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Almacenamiento</h2>
+
+      <p>Los datos se guardan localmente.
+
+      Borrar los datos del navegador puede
+
+      eliminar la información.</p>
+
+    </div>
+
+  </section>
+
+  <p id="notice" role="status" aria-live="polite"></p>
+
+  <footer>
+
+    NEXA DIGITAL · Costa Rica<br>
+
+    MiniNegocio · Versión 0.1
+
+  </footer>
+
+</main>
+
+<nav id="navigation" hidden>
+
+  <button id="homeButton" type="button">
+
+    <span>⌂</span>Inicio
+
+  </button>
+
+  <button id="settingsButton" type="button">
+
+    <span>⚙</span>Mi negocio
+
+  </button>
+
+</nav>
+
+<script>
+
+(function () {
+
+  "use strict";
+
+  var KEY = "nexa_mininegocio_v1";
+
+  var business = null;
+
+  function el(id) {
+
+    return document.getElementById(id);
+
+  }
+
+  function notify(message) {
+
+    el("notice").textContent = message;
+
+  }
+
+  function save(data) {
+
+    try {
+
+      localStorage.setItem(KEY, JSON.stringify(data));
+
+      business = data;
+
+      return true;
+
+    } catch (error) {
+
+      notify("No se pudo guardar. Revisá los permisos del navegador.");
+
+      return false;
+
+    }
+
+  }
+
+  function load() {
+
+    try {
+
+      var data = JSON.parse(localStorage.getItem(KEY));
+
+      if (data && typeof data.name === "string" &&
+
+          data.name.trim()) {
+
+        business = data;
+
+      }
+
+    } catch (error) {
+
+      notify("No se pudo recuperar la información guardada.");
+
+    }
+
+  }
+
+  function show(page) {
+
+    ["welcome", "dashboard", "settings"].forEach(function (id) {
+
+      el(id).hidden = id !== page;
+
+    });
+
+    el("navigation").hidden = page === "welcome";
+
+    el("homeButton").classList.toggle(
+
+      "active", page === "dashboard"
+
+    );
+
+    el("settingsButton").classList.toggle(
+
+      "active", page === "settings"
+
+    );
+
+    if (business && page === "dashboard") {
+
+      el("displayName").textContent = business.name;
+
+      el("greeting").textContent = business.owner
+
+        ? "¡Hola, " + business.owner + "!"
+
+        : "¡Vamos a crecer!";
+
+      el("today").textContent = new Date().toLocaleDateString(
+
+        "es-CR",
+
+        {
+
+          weekday: "long",
+
+          day: "numeric",
+
+          month: "long",
+
+          timeZone: "America/Costa_Rica"
+
+        }
+
+      );
+
+    }
+
+    if (business && page === "settings") {
+
+      el("editName").value = business.name;
+
+      el("editOwner").value = business.owner || "";
+
+      el("sinpe").value = business.sinpe || "";
+
+    }
+
+    window.scrollTo(0, 0);
+
+  }
+
+  el("setupForm").addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    var name = el("businessName").value.trim();
+
+    if (!name) {
+
+      notify("Ingresá el nombre de tu negocio.");
+
+      return;
+
+    }
+
+    var data = {
+
+      name: name,
+
+      type: el("businessType").value,
+
+      owner: el("owner").value.trim(),
+
+      sinpe: "",
+
+      currency: "CRC",
+
+      country: "CR",
+
+      createdAt: new Date().toISOString()
+
+    };
+
+    if (save(data)) {
+
+      show("dashboard");
+
+      notify("¡Tu negocio está listo!");
+
+    }
+
+  });
+
+  el("settingsForm").addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    var name = el("editName").value.trim();
+
+    var sinpe = el("sinpe").value.trim();
+
+    if (!name) {
+
+      notify("El nombre no puede estar vacío.");
+
+      return;
+
+    }
+
+    if (sinpe && !/^[0-9]{8}$/.test(sinpe)) {
+
+      notify("Ingresá un número SINPE de 8 dígitos.");
+
+      return;
+
+    }
+
+    var updated = Object.assign({}, business, {
+
+      name: name,
+
+      owner: el("editOwner").value.trim(),
+
+      sinpe: sinpe
+
+    });
+
+    if (save(updated)) {
+
+      show("dashboard");
+
+      notify("Cambios guardados correctamente.");
+
+    }
+
+  });
+
+  el("homeButton").addEventListener("click", function () {
+
+    notify("");
+
+    show("dashboard");
+
+  });
+
+  el("settingsButton").addEventListener("click", function () {
+
+    notify("");
+
+    show("settings");
+
+  });
+
+  load();
+
+  show(business ? "dashboard" : "welcome");
+
+})();
+
+</script>
+
+</body>
+
+</html>
